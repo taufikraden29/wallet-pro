@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>FinanceTracker - Personal Financial Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Mobile Container -->
+    <div class="max-w-md mx-auto min-h-screen flex flex-col relative">
+
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-40 transition-colors duration-300">
+            <div class="px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <button id="menuBtn"
+                        class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-gray-800 dark:text-white">FinanceTracker</h1>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="searchBtn"
+                        class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-search text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                    <button id="themeToggle"
+                        class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-moon text-gray-600 dark:text-gray-300 dark:hidden"></i>
+                        <i class="fas fa-sun text-gray-300 hidden dark:block"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto pb-20" id="mainContent">
+            <!-- Dashboard View -->
+            <div id="dashboardView" class="p-4 space-y-4">
+                <!-- Total Balance Card -->
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm opacity-90">Total Balance</span>
+                        <button class="p-1 rounded-lg bg-white/20 hover:bg-white/30 transition-colors">
+                            <i class="fas fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="text-3xl font-bold mb-1" id="totalBalance">Rp 0</div>
+                    <div class="flex items-center space-x-4 text-sm">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-arrow-up text-green-300"></i>
+                            <span id="totalIncome">+Rp 0</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-arrow-down text-red-300"></i>
+                            <span id="totalExpense">-Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Today's Budget</span>
+                            <i class="fas fa-wallet text-blue-500 text-xs"></i>
+                        </div>
+                        <div class="text-lg font-semibold text-gray-800 dark:text-white" id="dailyBudget">Rp 0</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400" id="budgetRemaining">Rp 0 left</div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Savings Goal</span>
+                            <i class="fas fa-piggy-bank text-green-500 text-xs"></i>
+                        </div>
+                        <div class="text-lg font-semibold text-gray-800 dark:text-white" id="savingsProgress">0%</div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2">
+                            <div id="savingsProgressBar" class="bg-green-500 h-1.5 rounded-full" style="width: 0%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Chart -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                    <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Monthly Trend</h3>
+                    <canvas id="monthlyChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Recent Transactions</h3>
+                        <button class="text-xs text-blue-600 dark:text-blue-400 hover:underline">See all</button>
+                    </div>
+                    <div id="recentTransactions" class="space-y-2">
+                        <!-- Transactions will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions View -->
+            <div id="transactionsView" class="p-4 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Transactions</h2>
+                    <button id="filterBtn"
+                        class="px-3 py-1.5 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-lg text-sm hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors">
+                        <i class="fas fa-filter mr-1"></i> Filter
+                    </button>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex space-x-2 mb-4 overflow-x-auto pb-2">
+                    <button
+                        class="filter-pill px-3 py-1.5 bg-blue-600 text-white rounded-full text-sm whitespace-nowrap"
+                        data-filter="all">All</button>
+                    <button
+                        class="filter-pill px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm whitespace-nowrap"
+                        data-filter="income">Income</button>
+                    <button
+                        class="filter-pill px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm whitespace-nowrap"
+                        data-filter="expense">Expense</button>
+                    <button
+                        class="filter-pill px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm whitespace-nowrap"
+                        data-filter="large">Large</button>
+                    <button
+                        class="filter-pill px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm whitespace-nowrap"
+                        data-filter="weekend">Weekend</button>
+                </div>
+
+                <!-- Transactions List -->
+                <div id="transactionsList" class="space-y-2">
+                    <!-- Transactions will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analyticsView" class="p-4 hidden">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Analytics</h2>
+
+                <!-- Period Selector -->
+                <div class="flex space-x-2 mb-4">
+                    <button class="period-btn px-3 py-1.5 bg-blue-600 text-white rounded-lg text-sm"
+                        data-period="month">Month</button>
+                    <button
+                        class="period-btn px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm"
+                        data-period="week">Week</button>
+                    <button
+                        class="period-btn px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm"
+                        data-period="year">Year</button>
+                </div>
+
+                <!-- Analytics Charts -->
+                <div class="space-y-4">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Income vs Expense</h3>
+                        <canvas id="incomeExpenseChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Categories</h3>
+                        <canvas id="categoryChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Statistics</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-800 dark:text-white" id="avgSpending">Rp 0
+                                </div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">Avg Daily Spending</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-gray-800 dark:text-white" id="largestCategory">-
+                                </div>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">Largest Category</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendarView" class="p-4 hidden">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Calendar</h2>
+
+                <!-- Month Navigation -->
+                <div class="flex items-center justify-between mb-4">
+                    <button id="prevMonth" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-chevron-left text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                    <h3 id="currentMonth" class="text-lg font-semibold text-gray-800 dark:text-white"></h3>
+                    <button id="nextMonth" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <i class="fas fa-chevron-right text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                    <div class="grid grid-cols-7 gap-1 mb-2">
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Sun</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Mon</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Tue</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Wed</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Thu</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Fri</div>
+                        <div class="text-center text-xs font-semibold text-gray-500 dark:text-gray-400">Sat</div>
+                    </div>
+                    <div id="calendarGrid" class="grid grid-cols-7 gap-1">
+                        <!-- Calendar days will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallets View -->
+            <div id="walletsView" class="p-4 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Wallets</h2>
+                    <button id="addWalletBtn"
+                        class="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Total Balance Card -->
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-5 text-white mb-4 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm opacity-90">Total Balance</span>
+                        <button class="p-1 rounded-lg bg-white/20 hover:bg-white/30 transition-colors">
+                            <i class="fas fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="text-2xl font-bold" id="walletsTotalBalance">Rp 0</div>
+                </div>
+
+                <div id="walletsList" class="space-y-3">
+                    <!-- Wallets will be inserted here -->
+                </div>
+
+                <!-- Transfer Funds Button -->
+                <div class="mt-6">
+                    <button id="transferFundsBtn"
+                        class="w-full py-3 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 transition-colors flex items-center justify-center">
+                        <i class="fas fa-exchange-alt mr-2"></i> Transfer Between Wallets
+                    </button>
+                </div>
+            </div>
+
+            <!-- Goals View -->
+            <div id="goalsView" class="p-4 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Savings Goals</h2>
+                    <button id="addGoalBtn"
+                        class="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Goal Statistics -->
+                <div id="goalStatistics" class="mb-6">
+                    <!-- Statistics will be inserted here -->
+                </div>
+
+                <div id="goalsList" class="space-y-3">
+                    <!-- Goals will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settingsView" class="p-4 hidden">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Settings</h2>
+
+                <div class="space-y-4">
+                    <!-- Daily Budget Setting -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Daily Budget</h3>
+                        <div class="flex items-center space-x-3">
+                            <input type="number" id="dailyBudgetInput"
+                                class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                placeholder="Enter amount">
+                            <button id="saveBudgetBtn"
+                                class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">Save</button>
+                        </div>
+                    </div>
+
+                    <!-- Export/Import -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Data Management</h3>
+                        <div class="space-y-2">
+                            <button id="exportBtn"
+                                class="w-full px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-download mr-2"></i>Export Data
+                            </button>
+                            <button id="importBtn"
+                                class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                <i class="fas fa-upload mr-2"></i>Import Data
+                            </button>
+                            <button id="clearDataBtn"
+                                class="w-full px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
+                                <i class="fas fa-trash mr-2"></i>Clear All Data
+                            </button>
+                        </div>
+                        <input type="file" id="importFile" accept=".json,.csv" class="hidden">
+                    </div>
+
+                    <!-- Dashboard Customization -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Dashboard Widgets</h3>
+                        <div id="widgetToggles" class="space-y-2">
+                            <!-- Widget toggles will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 z-40">
+            <div class="max-w-md mx-auto">
+                <div class="flex justify-around py-2">
+                    <button class="nav-btn flex flex-col items-center p-2 text-blue-600 dark:text-blue-400"
+                        data-view="dashboard">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs">Home</span>
+                    </button>
+                    <button class="nav-btn flex flex-col items-center p-2 text-gray-500 dark:text-gray-400"
+                        data-view="transactions">
+                        <i class="fas fa-exchange-alt text-xl mb-1"></i>
+                        <span class="text-xs">Transactions</span>
+                    </button>
+                    <button class="nav-btn flex flex-col items-center p-2 text-gray-500 dark:text-gray-400"
+                        data-view="wallets">
+                        <i class="fas fa-wallet text-xl mb-1"></i>
+                        <span class="text-xs">Wallets</span>
+                    </button>
+                    <button class="nav-btn flex flex-col items-center p-2 text-gray-500 dark:text-gray-400"
+                        data-view="goals">
+                        <i class="fas fa-bullseye text-xl mb-1"></i>
+                        <span class="text-xs">Goals</span>
+                    </button>
+                    <button class="nav-btn flex flex-col items-center p-2 text-gray-500 dark:text-gray-400"
+                        data-view="analytics">
+                        <i class="fas fa-chart-bar text-xl mb-1"></i>
+                        <span class="text-xs">Analytics</span>
+                    </button>
+                    <button class="nav-btn flex flex-col items-center p-2 text-gray-500 dark:text-gray-400"
+                        data-view="settings">
+                        <i class="fas fa-cog text-xl mb-1"></i>
+                        <span class="text-xs">Settings</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Floating Action Button -->
+        <button id="addTransactionBtn"
+            class="fixed bottom-24 right-4 w-14 h-14 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-110 z-30 flex items-center justify-center">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+
+        <!-- Add Transaction Modal (Bottom Sheet) -->
+        <div id="addTransactionModal" class="fixed inset-0 z-50 hidden">
+            <div class="absolute inset-0 bg-black/50" id="modalOverlay"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 rounded-t-2xl shadow-xl transform transition-transform duration-300"
+                id="modalContent">
+                <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mt-3 mb-4"></div>
+
+                <div class="p-4 pb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Add Transaction</h3>
+                        <button id="closeModal" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-times text-gray-600 dark:text-gray-300"></i>
+                        </button>
+                    </div>
+
+                    <!-- Transaction Type Selector -->
+                    <div class="flex space-x-2 mb-4">
+                        <button id="incomeBtn"
+                            class="flex-1 py-2 border-2 border-green-500 text-green-600 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors">
+                            <i class="fas fa-arrow-up mr-2"></i>Income
+                        </button>
+                        <button id="expenseBtn"
+                            class="flex-1 py-2 border-2 border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            <i class="fas fa-arrow-down mr-2"></i>Expense
+                        </button>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <form id="transactionForm" class="space-y-4">
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Amount</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">Rp</span>
+                                <input type="number" id="amount"
+                                    class="w-full pl-8 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                    placeholder="0" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
+                            <select id="category"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                required>
+                                <option value="">Select category</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Wallet</label>
+                            <select id="wallet"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                required>
+                                <option value="">Select wallet</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date</label>
+                            <input type="date" id="date"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Note</label>
+                            <textarea id="note"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                rows="2" placeholder="Add a note..."></textarea>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="recurring"
+                                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="recurring" class="text-sm text-gray-700 dark:text-gray-300">Recurring
+                                transaction</label>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Add Transaction
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Modal -->
+        <div id="searchModal" class="fixed inset-0 z-50 hidden">
+            <div class="absolute inset-0 bg-black/50" id="searchOverlay"></div>
+            <div class="absolute top-0 left-0 right-0 bg-white dark:bg-gray-800 shadow-xl">
+                <div class="p-4">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i class="fas fa-search text-gray-500"></i>
+                        <input type="text" id="searchInput"
+                            class="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                            placeholder="Search transactions...">
+                        <button id="closeSearch" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-times text-gray-600 dark:text-gray-300"></i>
+                        </button>
+                    </div>
+                    <div id="searchResults" class="space-y-2 max-h-64 overflow-y-auto">
+                        <!-- Search results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Wallet Modal (Bottom Sheet) -->
+        <div id="addWalletModal" class="fixed inset-0 z-50 hidden">
+            <div class="absolute inset-0 bg-black/50" id="walletModalOverlay"></div>
+            <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 rounded-t-2xl shadow-xl transform transition-transform duration-300"
+                id="walletModalContent">
+                <div class="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mt-3 mb-4"></div>
+
+                <div class="p-4 pb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-white" id="walletModalTitle">Add Wallet</h3>
+                        <button id="closeWalletModal" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-times text-gray-600 dark:text-gray-300"></i>
+                        </button>
+                    </div>
+
+                    <form id="walletForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Wallet Name</label>
+                            <input type="text" id="walletName"
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                placeholder="Enter wallet name" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Initial Balance</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">Rp</span>
+                                <input type="number" id="walletBalance"
+                                    class="w-full pl-8 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-800 dark:text-white"
+                                    placeholder="0" min="0" step="100">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Wallet Icon</label>
+                            <div class="grid grid-cols-6 gap-2">
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-wallet" data-color="#3b82f6">
+                                    <i class="fas fa-wallet text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-money-bill-wave" data-color="#10b981">
+                                    <i class="fas fa-money-bill-wave text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-university" data-color="#8b5cf6">
+                                    <i class="fas fa-university text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-credit-card" data-color="#f59e0b">
+                                    <i class="fas fa-credit-card text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-piggy-bank" data-color="#ec4899">
+                                    <i class="fas fa-piggy-bank text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                                <button type="button" class="wallet-icon-option p-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                    data-icon="fa-mobile" data-color="#6b7280">
+                                    <i class="fas fa-mobile text-gray-600 dark:text-gray-300"></i>
+                                </button>
+                            </div>
+                            <input type="hidden" id="walletIcon" value="fa-wallet">
+                            <input type="hidden" id="walletColor" value="#3b82f6">
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="setAsDefault"
+                                class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                            <label for="setAsDefault" class="text-sm text-gray-700 dark:text-gray-300">Set as default wallet</label>
+                        </div>
+
+                        <button type="submit" id="saveWalletBtn"
+                            class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Add Wallet
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import JS -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/goals.js"></script>
+</body>
+
+</html>

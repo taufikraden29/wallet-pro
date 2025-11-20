@@ -1,0 +1,949 @@
+/* Custom styles for mobile-first financial tracker */
+
+/* Dark mode transitions */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar for better mobile experience */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 2px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #4a5568;
+}
+
+/* Bottom sheet modal animation */
+.bottom-sheet-enter {
+    transform: translateY(100%);
+}
+
+.bottom-sheet-enter-active {
+    transform: translateY(0);
+    transition: transform 0.3s ease-out;
+}
+
+.bottom-sheet-exit {
+    transform: translateY(0);
+}
+
+.bottom-sheet-exit-active {
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in;
+}
+
+/* Transaction item animations */
+.transaction-item {
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Swipe gesture indicators */
+.swipe-left-hint::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.5));
+    border-radius: 0 4px 4px 0;
+}
+
+.swipe-right-hint::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(-90deg, transparent, rgba(34, 197, 94, 0.5));
+    border-radius: 4px 0 0 4px;
+}
+
+/* Floating action button pulse animation */
+.fab-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+/* Calendar day hover effects */
+.calendar-day {
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-day::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(59, 130, 246, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.calendar-day:hover::before {
+    opacity: 1;
+}
+
+/* Chart container responsive */
+.chart-container {
+    position: relative;
+    height: 200px;
+    width: 100%;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success animation */
+.success-animation {
+    animation: success 0.5s ease-out;
+}
+
+@keyframes success {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Budget warning animations */
+.budget-warning {
+    animation: warning 1s ease-in-out infinite alternate;
+}
+
+@keyframes warning {
+    from {
+        background-color: rgba(239, 68, 68, 0.1);
+    }
+    to {
+        background-color: rgba(239, 68, 68, 0.2);
+    }
+}
+
+.budget-danger {
+    animation: danger 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes danger {
+    from {
+        background-color: rgba(239, 68, 68, 0.2);
+        transform: scale(1);
+    }
+    to {
+        background-color: rgba(239, 68, 68, 0.3);
+        transform: scale(1.02);
+    }
+}
+
+/* Smooth number counter */
+.counter {
+    display: inline-block;
+}
+
+/* Touch-friendly button sizes */
+.touch-target {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* Custom checkbox styling */
+.custom-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d1d5db;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.custom-checkbox:checked {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.custom-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Category color indicators */
+.category-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+/* Progress bar animations */
+.progress-bar-fill {
+    transition: width 0.5s ease-out;
+}
+
+/* Modal backdrop blur */
+.modal-backdrop {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Sticky headers */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: inherit;
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+    .text-responsive-xs {
+        font-size: 0.75rem;
+    }
+    
+    .text-responsive-sm {
+        font-size: 0.875rem;
+    }
+    
+    .text-responsive-base {
+        font-size: 1rem;
+    }
+    
+    .text-responsive-lg {
+        font-size: 1.125rem;
+    }
+    
+    .text-responsive-xl {
+        font-size: 1.25rem;
+    }
+    
+    .text-responsive-2xl {
+        font-size: 1.5rem;
+    }
+}
+
+/* Haptic feedback simulation */
+.haptic-feedback {
+    position: relative;
+    overflow: hidden;
+}
+
+.haptic-feedback::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.haptic-feedback:focus::after {
+    animation: haptic 0.6s ease-out;
+}
+
+@keyframes haptic {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    20% {
+        transform: scale(25, 25);
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(40, 40);
+    }
+}
+
+/* Glass morphism effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-effect {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced touch targets for mobile */
+.enhanced-touch {
+    padding: 12px 16px;
+    margin: 4px;
+    border-radius: 8px;
+}
+
+/* Skeleton loading animation */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+.dark .skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Pull to refresh indicator */
+.pull-to-refresh {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.pull-to-refresh.active {
+    opacity: 1;
+}
+
+/* Notification badge */
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Smooth page transitions */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page-transition-exit {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.page-transition-exit-active {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Goals card responsive improvements */
+.goal-card {
+    transition: all 0.3s ease;
+    border-width: 1px;
+}
+
+.goal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.goal-card .goal-progress-ring {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.goal-card .goal-icon-container {
+    transition: all 0.3s ease;
+}
+
+.goal-card:hover .goal-icon-container {
+    transform: scale(1.1);
+}
+
+/* Goal action buttons responsive */
+.goal-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.goal-action-buttons button {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Goal statistics responsive grid */
+.goal-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+/* Goal modal responsive */
+.goal-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.goal-modal .modal-content {
+    padding: 1.5rem;
+}
+
+.goal-modal .form-group {
+    margin-bottom: 1rem;
+}
+
+.goal-modal .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+/* Mobile-specific responsive adjustments */
+@media (max-width: 640px) {
+    .goal-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .goal-card .goal-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .goal-card .goal-info {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .goal-card .goal-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+    
+    .goal-card .goal-actions button {
+        padding: 0.5rem;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .goal-card .goal-progress {
+        margin: 1rem 0;
+    }
+    
+    .goal-card .goal-suggestion {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+    
+    .goal-card .goal-footer-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .goal-card .goal-footer-buttons button {
+        flex: none;
+        width: 100%;
+    }
+    
+    .goal-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .goal-modal {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+    
+    .goal-modal .modal-content {
+        padding: 1rem;
+    }
+    
+    .goal-modal .icon-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .goal-modal .form-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .goal-modal .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .goal-card {
+        padding: 0.75rem;
+    }
+    
+    .goal-card .goal-title {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    
+    .goal-card .goal-meta {
+        font-size: 0.75rem;
+    }
+    
+    .goal-card .goal-progress-text {
+        font-size: 0.875rem;
+    }
+    
+    .goal-card .goal-suggestion {
+        font-size: 0.7rem;
+        padding: 0.375rem 0.5rem;
+    }
+    
+    .goal-modal .icon-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Touch-friendly goal interactions */
+@media (hover: none) and (pointer: coarse) {
+    .goal-card {
+        transform: none;
+    }
+    
+    .goal-card:active {
+        transform: scale(0.98);
+    }
+    
+    .goal-card .goal-icon-container {
+        transform: none;
+    }
+    
+    .goal-card:active .goal-icon-container {
+        transform: scale(0.95);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .goal-card {
+        border-width: 2px;
+    }
+    
+    .goal-card .goal-progress {
+        border: 1px solid currentColor;
+    }
+}
+
+/* Wallet-specific responsive styles */
+.wallet-card {
+    transition: all 0.3s ease;
+    border-width: 1px;
+}
+
+.wallet-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.wallet-card .wallet-icon-container {
+    transition: all 0.3s ease;
+}
+
+.wallet-card:hover .wallet-icon-container {
+    transform: scale(1.1);
+}
+
+.wallet-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.wallet-actions button {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.wallet-transaction-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Wallet responsive grid */
+.wallet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+/* Wallet statistics responsive grid */
+.wallet-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+/* Wallet modal responsive */
+.wallet-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.wallet-modal .modal-content {
+    padding: 1.5rem;
+}
+
+.wallet-modal .form-group {
+    margin-bottom: 1rem;
+}
+
+/* Mobile-specific responsive adjustments for wallets */
+@media (max-width: 640px) {
+    .wallet-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .wallet-card .wallet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .wallet-card .wallet-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .wallet-card .wallet-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+
+    .wallet-card .wallet-actions button {
+        padding: 0.5rem;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .wallet-card .wallet-transaction-section {
+        margin: 1rem 0;
+    }
+
+    .wallet-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .wallet-actions button {
+        flex: none;
+        width: 100%;
+    }
+
+    .wallet-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .wallet-modal {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+
+    .wallet-modal .modal-content {
+        padding: 1rem;
+    }
+
+    .wallet-modal .form-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .wallet-modal .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .wallet-card {
+        padding: 0.75rem;
+    }
+
+    .wallet-card .wallet-title {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .wallet-card .wallet-meta {
+        font-size: 0.75rem;
+    }
+
+    .wallet-card .wallet-amount {
+        font-size: 0.875rem;
+    }
+
+    .wallet-card .wallet-transaction-item {
+        font-size: 0.7rem;
+        padding: 0.375rem 0.5rem;
+    }
+}
+
+/* Touch-friendly wallet interactions */
+@media (hover: none) and (pointer: coarse) {
+    .wallet-card {
+        transform: none;
+    }
+
+    .wallet-card:active {
+        transform: scale(0.98);
+    }
+
+    .wallet-card .wallet-icon-container {
+        transform: none;
+    }
+
+    .wallet-card:active .wallet-icon-container {
+        transform: scale(0.95);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .goal-card,
+    .goal-card .goal-icon-container,
+    .goal-card .goal-progress-ring {
+        transition: none;
+    }
+
+    .wallet-card,
+    .wallet-card .wallet-icon-container {
+        transition: none;
+    }
+}
+
+/* Wallet modal icon selection */
+.wallet-icon-option {
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.wallet-icon-option.selected {
+    background-color: #e0f2fe;
+    border-color: #3b82f6;
+    transform: scale(1.1);
+}
+
+.wallet-icon-option.selected::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    background: #3b82f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 10px;
+}
+
+.wallet-icon-option.selected i {
+    color: #3b82f6;
+}
+
+/* Wallet icon grid for mobile */
+.wallet-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+}
+
+/* Responsive adjustments for wallet modal */
+@media (max-width: 480px) {
+    .wallet-icon-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #addWalletModal .p-4 {
+        padding: 1rem;
+    }
+}
+
+/* Wallet form input enhancements */
+.wallet-form-input-group {
+    position: relative;
+}
+
+.wallet-form-input-group .currency-symbol {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+.wallet-form-input-group input {
+    padding-left: 2.5rem;
+}
+
+/* Wallet modal bottom sheet animation */
+.wallet-modal-enter {
+    transform: translateY(100%);
+}
+
+.wallet-modal-enter-active {
+    transform: translateY(0);
+    transition: transform 0.3s ease-out;
+}
+
+.wallet-modal-exit {
+    transform: translateY(0);
+}
+
+.wallet-modal-exit-active {
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in;
+}
+
+/* Wallet icon size adjustments */
+.wallet-icon-large i {
+    font-size: 1.25rem;
+}
+
+/* Wallet form button group */
+.wallet-form-button-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.wallet-form-button-group button {
+    flex: 1;
+}
+
+/* Wallet icon option styling */
+.wallet-icon-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 2px solid #d1d5db;
+    background-color: #f9fafb;
+    color: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.wallet-icon-option:hover {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.wallet-icon-option.selected {
+    background-color: #dbeafe;
+    border-color: #3b82f6;
+}
+
+.dark .wallet-icon-option {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #d1d5db;
+}
+
+.dark .wallet-icon-option:hover {
+    background-color: #374151;
+    border-color: #6b7280;
+}
+
+.dark .wallet-icon-option.selected {
+    background-color: #1e40af;
+    border-color: #60a5fa;
+}
